@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Carmen — دردشة عشوائية بالصوت والفيديو مع أشخاص من حول العالم.">
+<meta name="theme-color" content="#101326"><title>Carmen — Anonymous Chat</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="brand" href="/">CAR<span>MEN</span></a><nav><a href="#rules">قواعد المجتمع</a><button id="adminBtn" class="ghost">لوحة المالك</button></nav></header>
+<main id="app">
+<section class="hero"><span class="eyebrow">MEET PEOPLE · ANYWHERE</span><h1>محادثة جديدة، <em>عالم جديد.</em></h1><p>تواصل عشوائياً مع أشخاص من العالم بالصوت والفيديو.</p></section>
+<div class="layout">
+<section class="panel video-panel">
+<div class="video-stage"><video id="remoteVideo" autoplay playsinline></video><div id="remotePlaceholder" class="placeholder"><b>🎭</b><span>الشخص الآخر سيظهر هنا</span></div><div class="local-preview"><video id="localVideo" autoplay muted playsinline></video></div><span id="connectionState" class="state">غير متصل</span></div>
+<div class="controls"><button id="startBtn" class="primary">ابدأ الدردشة</button><button id="nextBtn" disabled>التالي ↻</button><button id="stopBtn" class="danger" disabled>إنهاء</button></div>
+<div class="controls secondary"><button id="micBtn" disabled>🎙️ كتم المايك</button><button id="camBtn" disabled>📷 إيقاف الكاميرا</button><button id="reportBtn" disabled>⚑ إبلاغ</button></div>
+<p id="status" class="status">ابدأ للبحث عن شخص عشوائي. ستحتاج إلى السماح باستخدام الكاميرا والمايك.</p>
+</section>
+<section class="panel chat-panel">
+<div class="chat-title"><div><b>المحادثة</b><small id="chatStatus">بانتظار الاتصال</small></div><span>✦</span></div>
+<div id="messages" class="messages"><div class="empty">رسائلك ستظهر هنا بعد الاتصال.</div></div>
+<form id="chatForm" class="composer"><input id="message" maxlength="1000" placeholder="اكتب رسالة..." autocomplete="off"><label class="attach" for="imageFile">＋</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><button>إرسال</button></form>
+<div class="privacy">لا تشارك معلوماتك الشخصية. لا يُسمح بالعري أو المحتوى الجنسي أو التحرش. تُفحص الصور قبل إرسالها عند تفعيل خدمة الإشراف.</div>
+</section>
+</div>
+<div class="ad-slot"><small>مساحة إعلانية</small><b>إعلان Carmen</b><span>تُضاف الإعلانات الفعلية بعد قبول الموقع في شبكة إعلانية.</span></div>
+<section id="rules" class="rules"><h2>قواعد Carmen</h2><p>يُمنع المحتوى الجنسي الصريح والعري والتحرش والتهديد ومشاركة بيانات الآخرين. استخدم الإبلاغ عند حدوث مخالفة. لا تسجل أو تنشر مكالمة الطرف الآخر دون موافقته.</p></section>
+</main>
+<section id="admin" class="admin hidden">
+<div class="admin-top"><div><a class="brand" href="/">CAR<span>MEN</span></a><small>لوحة المالك</small></div><button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button></div>
+<div id="loginBox" class="panel login"><h2>دخول المالك</h2><p>هذه اللوحة مخصصة لإدارة البلاغات والإحصائيات.</p><form id="loginForm"><input id="adminPassword" type="password" placeholder="كلمة مرور الإدارة" required><button class="primary">دخول</button></form><div id="loginError" class="status"></div></div>
+<div id="dashboard" class="hidden">
+<div class="stats"><div class="stat"><small>متصلون الآن</small><b id="online">0</b></div><div class="stat"><small>محادثات نشطة</small><b id="active">0</b></div><div class="stat"><small>بلاغات معلقة</small><b id="reportCount">0</b></div></div>
+<div class="panel"><h2>بلاغات المستخدمين</h2><div id="reportList" class="report-list">لا توجد بلاغات.</div></div>
+<p class="privacy">لوحة الإدارة لا تتيح التنصت على المحادثات الخاصة أو تشغيل كاميرات المستخدمين. تتم مراجعة البلاغات فقط، وفق سياسة معلنة. إحصائيات هذه النسخة آنية وغير دائمة.</p>
+</div></section>
+<footer>Carmen © <span id="year"></span> · احترم خصوصية الآخرين</footer>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
